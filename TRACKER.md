@@ -56,7 +56,12 @@ Next steps, in order:
    ranges in CrowdSec and Nazar, with a 10-minute auto-undo during the switch; owner confirmed
    access. Nazar switched to **active** mode. Found and fixed live: CrowdSec allow-list items
    without expiration come back with Go's zero time and were imported as expired (0 entries).
-6. Later, on a dedicated VM: K-6 e2e stack, K-7 timed clean install, 4B/8B model candidates.
+6. **Dec 12:** the test host ran out of memory after other apps grew (global OOM kills of the
+   model every ~20 min, 220 health alerts/day). Nazar and Ollama were stopped there; CrowdSec and
+   the bouncer keep enforcing. Fixed: health alerts now need 3 failed checks in a row; a
+   date-dependent CLI test (red CI since Oct 28). Lesson: the model needs a host with ~2.5 GB that
+   stays free; a shared host's other apps can take it later.
+7. Later, on a dedicated VM: K-6 e2e stack, K-7 timed clean install, 4B/8B model candidates.
 
 ## Phase 0: Design
 
