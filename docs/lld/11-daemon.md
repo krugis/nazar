@@ -58,8 +58,11 @@ task after backoff (5 s doubling to 5 min) and never stops the daemon:
 ### Health
 
 `HealthMonitor` keeps the last state of `lapi`, `ollama`, `model`, `model_output`, `cti`, `telegram`,
-`volume` and sends a `health` notification only on state **changes** (down → up is reported too;
-a healthy first observation is silent), with a 15-minute repeat while down or warning. The state
+`volume` and reports a problem only after it was seen in **3 consecutive checks** (about 3 minutes,
+`CONFIRM_AFTER`); recovery is reported only after a reported problem, so short blips stay silent;
+reminders every 15 minutes while a problem lasts. Event-style warnings (`volume`) use
+`confirm_after=1`. Found live: on a host under memory pressure, single slow health checks produced
+220 down/up alerts in one day. The state
 is also exposed by `nazar status` through `kv["health"]` (JSON snapshot written every minute).
 
 The daily summary is due once the local time (`notifier.timezone`) passes

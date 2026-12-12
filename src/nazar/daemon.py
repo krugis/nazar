@@ -159,7 +159,10 @@ class Daemon:
             app.store.kv.set(retry_key, 0)
         if result is not None and result.decision is not None and result.decision.unusual_volume:
             await app.health.update(
-                "volume", "warning", "automatic action budget reached; actions need approval"
+                "volume",
+                "warning",
+                "automatic action budget reached; actions need approval",
+                confirm_after=1,  # an event, not a periodic check: report at once
             )
         if result is not None and self._report and app.cfg.dry_run:
             self._report(report_line(result))

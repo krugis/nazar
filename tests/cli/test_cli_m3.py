@@ -64,8 +64,8 @@ def test_reject_and_report(env: Path, capsys: pytest.CaptureFixture[str]) -> Non
     approval_id = _approval_id(env, capsys)
     assert main(_args(env, "reject", approval_id)) == 0
     capsys.readouterr()
-    assert main(_args(env, "--json", "report", "--daily")) == 0
+    assert main(_args(env, "--json", "report", "--since", "3650d")) == 0
     report = json.loads(capsys.readouterr().out)
     assert report["approvals"] == {"rejected": 1} and report["incidents"] == 2
-    assert main(_args(env, "report")) == 0
+    assert main(_args(env, "report", "--since", "3650d")) == 0
     assert "Approvals: rejected 1" in capsys.readouterr().out
